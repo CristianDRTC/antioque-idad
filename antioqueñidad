@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>La Pintada | FIESTA DE LA ANTIOQUEÑIDAD INEM 2025</title>
+  <meta name="description" content="Micrositio del municipio de La Pintada para la Fiesta de la Antioqueñidad INEM 2025: ubicación, demografía, historia, gastronomía, turismo y datos interesantes."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1220; /* azul noche */
+      --card:#0f172a; /* slate-900 */
+      --muted:#94a3b8; /* slate-400 */
+      --text:#e2e8f0; /* slate-200 */
+      --accent:#22d3ee; /* cyan-400 */
+      --accent-2:#38bdf8; /* sky-400 */
+      --success:#34d399; /* emerald-400 */
+      --warning:#f59e0b; /* amber-500 */
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; background:linear-gradient(180deg,#07101d, #0b1220 30%, #0b1220 70%, #09101c);
+      color:var(--text); font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    /* Navbar */
+    .nav{ position:sticky; top:0; z-index:50; backdrop-filter: blur(10px); background:rgba(7,16,29,.6); border-bottom:1px solid rgba(255,255,255,.06) }
+    .nav-inner{ max-width:1100px; margin:auto; display:flex; align-items:center; justify-content:space-between; padding:12px 20px }
+    .brand{ display:flex; gap:10px; align-items:center }
+    .brand .logo{ width:36px; height:36px; border-radius:12px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); display:grid; place-items:center; font-weight:800; color:#001018 }
+    .brand h1{ font-family:Montserrat, Inter; font-size:14px; margin:0; letter-spacing:.6px; text-transform:uppercase }
+    .nav a{ color:var(--text); text-decoration:none; opacity:.9 }
+    .nav ul{ list-style:none; display:flex; gap:16px; padding:0; margin:0 }
+    .btn{ border:none; border-radius:16px; padding:10px 14px; font-weight:600; cursor:pointer; background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#001018; box-shadow:0 6px 18px rgba(34,211,238,.25) }
+
+    /* Hero */
+    .hero{ max-width:1100px; margin:24px auto; padding:32px 20px; display:grid; grid-template-columns:1.2fr .8fr; gap:24px }
+    .hero-card{ background:radial-gradient(1200px 500px at -20% -40%, rgba(56,189,248,.12), transparent 60%), var(--card); border:1px solid rgba(255,255,255,.06); border-radius:24px; padding:28px; box-shadow: 0 20px 60px rgba(0,0,0,.35) }
+    .kicker{ font-weight:800; font-family:Montserrat; color:var(--accent); letter-spacing:.12em; text-transform:uppercase; font-size:12px }
+    h2.title{ font-family:Montserrat; font-size:36px; margin:10px 0 8px }
+    p.subtitle{ color:var(--muted); margin:0 0 18px; line-height:1.6 }
+    .chips{ display:flex; flex-wrap:wrap; gap:8px }
+    .chip{ font-size:12px; padding:8px 10px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.03); border-radius:999px }
+    .hero figure{ overflow:hidden; border-radius:24px; height:100%; border:1px solid rgba(255,255,255,.06) }
+    .hero img{ width:100%; height:100%; object-fit:cover }
+
+    /* Sections */
+    section{ max-width:1100px; margin: 0 auto; padding: 28px 20px }
+    .grid{ display:grid; gap:16px }
+    .grid-3{ grid-template-columns: repeat(3, minmax(0, 1fr)) }
+    .grid-2{ grid-template-columns: repeat(2, minmax(0, 1fr)) }
+    .card{ background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:22px; padding:20px; box-shadow: 0 12px 36px rgba(0,0,0,.28) }
+    h3{ font-family:Montserrat; margin:0 0 10px; font-size:22px }
+    p{ line-height:1.6 }
+
+    /* Gallery */
+    .gallery{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px }
+    .gallery img{ width:100%; aspect-ratio:1.2/1; object-fit:cover; border-radius:16px; border:1px solid rgba(255,255,255,.06) }
+
+    /* Map */
+    .map{ overflow:hidden; border-radius:18px; border:1px solid rgba(255,255,255,.06); min-height:320px }
+
+    /* Footer */
+    footer{ padding:28px 20px 60px; text-align:center; color:var(--muted) }
+
+    /* Utilities */
+    .muted{ color:var(--muted) }
+    .badge{ display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.08); font-size:12px; background:rgba(255,255,255,.03) }
+    .badges{ display:flex; flex-wrap:wrap; gap:8px }
+
+    /* Responsive */
+    @media (max-width: 880px){
+      .hero{ grid-template-columns:1fr; }
+      .grid-3{ grid-template-columns:1fr }
+      .grid-2{ grid-template-columns:1fr }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav" aria-label="Principal">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">IN</div>
+        <h1>FIESTA DE LA ANTIOQUEÑIDAD INEM 2025</h1>
+      </div>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+        <li><a href="#demografia">Demografía</a></li>
+        <li><a href="#historia">Historia</a></li>
+        <li><a href="#gastronomia">Gastronomía</a></li>
+        <li><a href="#turismo">Turismo</a></li>
+        <li><a href="#datos">Datos</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#chat">IA</a></li>
+      </ul>
+      <button class="btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">Arriba</button>
+    </div>
+  </nav>
+
+  <!-- HERO / INICIO -->
+  <header id="inicio" class="hero" role="banner">
+    <div class="hero-card">
+      <span class="kicker">Municipio de La Pintada, Antioquia</span>
+      <h2 class="title">La puerta del Suroeste antioqueño</h2>
+      <p class="subtitle">Bienvenidos al micrositio del municipio de <strong>La Pintada</strong> en el marco de la <strong>FIESTA DE LA ANTIOQUEÑIDAD INEM 2025</strong>. Aquí encontrarás ubicación, demografía, historia, gastronomía, turismo y datos interesantes de este territorio bañado por el río Cauca.</p>
+      <div class="chips">
+        <span class="chip">Clima cálido (24–28°C)</span>
+        <span class="chip">Altitud ~ 600 m s. n. m.</span>
+        <span class="chip">Población aprox. 13.000</span>
+      </div>
+      <div style="margin-top:18px" class="badges">
+        <span class="badge">#Antioqueñidad</span>
+        <span class="badge">#INEM</span>
+        <span class="badge">#LaPintada</span>
+      </div>
+    </div>
+    <figure>
+      <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1600&auto=format&fit=crop" alt="Paisaje montañoso y río que evoca el entorno de La Pintada" />
+    </figure>
+  </header>
+
+  <!-- UBICACIÓN & DEMOGRAFÍA -->
+  <section id="ubicacion">
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Ubicación</h3>
+        <p>La Pintada está ubicada en el <strong>Suroeste antioqueño</strong>, a orillas del <strong>río Cauca</strong>, en un punto estratégico que conecta a Medellín con el Eje Cafetero y el occidente del país.</p>
+        <div class="map" role="img" aria-label="Mapa de La Pintada">
+          <iframe title="Mapa de La Pintada, Antioquia" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15921.0722165711!2d-75.608!3d5.742!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e468c3a8f4a8e5d%3A0x32bb4a4f0df7a6b5!2sLa%20Pintada%2C%20Antioquia!5e0!3m2!1ses-419!2sco!4v1700000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+      <div class="card" id="demografia">
+        <h3>Demografía</h3>
+        <ul>
+          <li><strong>Población:</strong> ~13.000 habitantes (estimado)</li>
+          <li><strong>Extensión:</strong> ~54 km² (aprox.)</li>
+          <li><strong>Altitud:</strong> ~600 m s. n. m.</li>
+          <li><strong>Temperatura media:</strong> 24–28 °C</li>
+          <li><strong>Gentilicio:</strong> pintadeños / pintadeñas</li>
+        </ul>
+        <p class="muted">*Los datos son aproximados y pueden variar según la fuente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORIA Y PERSONAJES-->
+  <section id="historia">
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Reseña histórica</h3>
+        <p>La Pintada se consolidó como un punto de paso y comercio gracias a su posición sobre el río Cauca y la conexión vial entre el Valle de Aburrá y el Eje Cafetero. Su crecimiento estuvo ligado al transporte, la agricultura (panela, cítricos, maíz) y, más recientemente, al turismo de naturaleza.</p>
+        <p>El histórico <strong>Puente Viejo</strong>, junto con el malecón y los balnearios cercanos, conservan la memoria de la región como lugar de encuentro y descanso para viajeros.</p>
+      </div>
+      <div class="card">
+        <h3>Personajes y tradiciones</h3>
+        <ul>
+          <li><strong>Artesanos y barequeros</strong> del río Cauca, testimonio del oficio tradicional.</li>
+          <li><strong>Gestores culturales y deportistas locales</strong> que promueven la identidad pintadeña.</li>
+          <li><strong>Fiestas y ferias municipales</strong> que exaltan la música parrandera y las danzas antioqueñas.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- GASTRONOMÍA -->
+  <section id="gastronomia">
+    <h3>Gastronomía típica</h3>
+    <div class="grid grid-3">
+      <div class="card">
+        <h4>Bandeja/Frijoles antioqueños</h4>
+        <p>Frijoles, chicharrón, carne molida, arroz, arepa y aguacate: un emblema de la cocina paisa.</p>
+      </div>
+      <div class="card">
+        <h4>Sancocho antioqueño</h4>
+        <p>Caldo sustancioso con yuca, plátano, papa y carnes. Ideal para compartir en familia.</p>
+      </div>
+      <div class="card">
+        <h4>Arepa antioqueña</h4>
+        <p>De maíz blanco o amarillo, asada; acompaña desayunos y onces con quesito y mantequilla.</p>
+      </div>
+      <div class="card">
+        <h4>Dulces de guayaba</h4>
+        <p>Tradición panelera y frutera de la zona; bocadillos y postres artesanales.</p>
+      </div>
+      <div class="card">
+        <h4>Limonada y jugos de cítricos</h4>
+        <p>Refrescantes, gracias a la producción local de naranjas, limones y mandarinas.</p>
+      </div>
+      <div class="card">
+        <h4>Chorizo y asados</h4>
+        <p>Parrillas típicas para visitantes del malecón y balnearios cercanos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TURISMO -->
+  <section id="turismo">
+    <h3>Turismo y lugares para visitar</h3>
+    <div class="grid grid-3">
+      <div class="card">
+        <h4>Puente Viejo</h4>
+        <p>Estructura histórica sobre el río Cauca, referente patrimonial y fotográfico del municipio.</p>
+      </div>
+      <div class="card">
+        <h4>Malecón turístico</h4>
+        <p>Paseo ribereño para caminar, comer y disfrutar del atardecer cálido.</p>
+      </div>
+      <div class="card">
+        <h4>Balnearios naturales</h4>
+        <p>Quebradas y pozos cercanos ideales para un plan de río (siempre con precaución).</p>
+      </div>
+      <div class="card">
+        <h4>Miradores</h4>
+        <p>Vistas a las montañas del suroeste antioqueño y al valle del río Cauca.</p>
+      </div>
+      <div class="card">
+        <h4>Artesanías y plazas</h4>
+        <p>Productos locales, trapiches cercanos y gastronomía típica en el parque principal.</p>
+      </div>
+      <div class="card">
+        <h4>Rutas a pueblos vecinos</h4>
+        <p>Conexión hacia Valparaíso, Santa Bárbara, Támesis y el Eje Cafetero.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATOS INTERESANTES -->
+  <section id="datos">
+    <div class="grid grid-3">
+      <div class="card">
+        <h4>Apodo</h4>
+        <p>“La puerta del suroeste antioqueño”.</p>
+      </div>
+      <div class="card">
+        <h4>Economía</h4>
+        <p>Agro (panela, cítricos, maíz), comercio, transporte y turismo.</p>
+      </div>
+      <div class="card">
+        <h4>Clima</h4>
+        <p>Cálido, con temperaturas entre 24 y 28 °C durante la mayor parte del año.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria">
+    <h3>Galería</h3>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1482192505345-5655af888cc4?q=80&w=1200&auto=format&fit=crop" alt="Río y vegetación"/>
+      <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop" alt="Montañas verdes"/>
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="Puente sobre río"/>
+      <img src="https://images.unsplash.com/photo-1526318472351-c75fcf070305?q=80&w=1200&auto=format&fit=crop" alt="Gastronomía local"/>
+    </div>
+    <p class="muted" style="margin-top:10px">*Sustituye estas imágenes por fotos propias del municipio para mayor fidelidad.</p>
+  </section>
+
+  <!-- MINI CHAT IA LOCAL (sin servicios externos) -->
+  <section id="chat">
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Asistente de Antioqueñidad (IA local)</h3>
+        <p>Haz una pregunta sobre La Pintada. Este asistente funciona localmente con respuestas predefinidas y puede ampliarse con Firebase o APIs de IA.</p>
+        <div style="display:flex; gap:8px; margin-top:10px">
+          <input id="q" aria-label="Pregunta" placeholder="¿Qué visitar? ¿Cuál es el clima?" style="flex:1; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.03); color:var(--text)"/>
+          <button class="btn" onclick="ask()">Preguntar</button>
+        </div>
+        <div id="a" style="margin-top:12px" class="muted"></div>
+        <details style="margin-top:14px" class="muted">
+        </details>
+      </div>
+      <div class="card">
+        <h3>Créditos</h3>
+        <p>Micrositio académico para la <strong>FIESTA DE LA ANTIOQUEÑIDAD INEM 2025</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 INEM | La Pintada – Antioquia. Sitio académico sin fines comerciales.</p>
+  </footer>
+
+  <script>
+    // 🔧 Diccionario base para el asistente local
+    const KB = [
+      {k:["clima","temperatura"], v:"La Pintada tiene clima cálido la mayor parte del año, con temperaturas entre 24 y 28 °C."},
+      {k:["visitar","turismo","sitios"], v:"Te recomendamos el Puente Viejo, el malecón turístico, balnearios naturales y miradores hacia el valle del río Cauca."},
+      {k:["gastronomía","comida","platos"], v:"Frijoles antioqueños, sancocho, arepa, dulces de guayaba y asados son tradicionales."},
+      {k:["ubicación","dónde queda","mapa"], v:"Está en el suroeste antioqueño, a orillas del río Cauca. Revisa el mapa en la sección Ubicación."},
+      {k:["población","habitantes","demografía"], v:"Cuenta con ~13.000 habitantes (estimado)."},
+      {k:["historia","personajes"], v:"Creció como punto de comercio y transporte; destacan oficios del río y gestores culturales locales."}
+    ];
+
+    function ask(){
+      const q = document.getElementById('q').value.toLowerCase();
+      const box = document.getElementById('a');
+      if(!q.trim()){ box.textContent = 'Escribe una pregunta 😉'; return; }
+      let ans = 'No tengo esa respuesta aún. Prueba con: clima, turismo, gastronomía, ubicación, población o historia.';
+      for(const item of KB){
+        if(item.k.some(word => q.includes(word))){ ans = item.v; break; }
+      }
+    }
+
+  </script>
+</body>
+</html>
